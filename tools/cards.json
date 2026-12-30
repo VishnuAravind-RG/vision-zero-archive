@@ -1,0 +1,5 @@
+[
+  {"track_id":0,"sign":"Stop","breached":false,"ttc":null},
+  {"track_id":0,"sign":"Stop","breached":true,"ttc":1.2},
+  {"track_id":null,"sign":"Yield","breached":false,"ttc":null}
+]

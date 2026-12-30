@@ -11,6 +11,27 @@ A distributed computer-vision driver-assistance pipeline: it detects traffic sig
 
 ---
 
+## Review an archived dashboard session
+
+Use Python 3.10+ from the repository root. This path needs only the standard library.
+The badge above links to the active project. These commands use this snapshot.
+
+```sh
+python tools/session_report.py tools/cards.json report.html
+python -m unittest discover -s tools -p test_session_report.py
+```
+
+Expect `Saved 2 groups to report.html`. Open the file locally. Track 0 has two
+cards, one breach and a minimum time to collision of 1.2 seconds. Yield has
+no estimate. Replace the fixture with JSON from **Export audit** in the
+[dashboard](src/dashboard_server.py). Choose a fresh output name on each run.
+A malformed card stops conversion with its position.
+
+Groups use both track ID and label within one export. Untracked cards stay
+separate. Counts reflect displayed cards, including simulated and rejected
+events. The report omits proof fields and makes no safety or verification
+decision. Keep exports and reports local.
+
 ## What It Does
 
 ```
